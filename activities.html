@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activities - Rising Humanites Club</title>
+
+    <style>
+        /* CSS Reset & Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, 'SolaimanLipi', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #333;
+            min-height: 100vh;
+        }
+
+        /* --- HEADER --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            background: #fff;
+            position: relative;
+            z-index: 1000;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        header img { 
+            width: 50px; 
+            height: 50px; 
+        }
+
+        .brand-name {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #000;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #000;
+            background-color: #e6f542; /* থিম হলুদ */
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-left: 10px;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            background-color: #d4e33a;
+        }
+
+        /* Hamburger Icon Styles */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+padding-left:155px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background: #000;
+            border-radius: 3px;
+            transition: 0.3s;
+        }
+
+        .nav-divider {
+            border: 0;
+            height: 1.5px;
+            background: #000;
+            margin: 0;
+        }
+
+        /* --- ACTIVITIES SECTION --- */
+        .container {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 32px;
+            margin-bottom: 40px;
+            font-weight: bold;
+            color: #222;
+            text-transform: uppercase;
+        }
+
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .activity-card {
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            border-top: 5px solid #e6f542;
+            transition: all 0.3s ease;
+            text-align: left;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .activity-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .activity-card h3 {
+            margin-bottom: 15px;
+            color: #000;
+            font-size: 22px;
+        }
+
+        .activity-card p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            font-size: 0.9rem;
+            color: #666;
+            border-top: 1px solid #eee;
+        }
+
+        /* --- Responsive Design (Mobile) --- */
+        @media(max-width: 768px) {
+            header {
+                padding: 15px 20px;
+            }
+
+            .hamburger {
+                display: flex; /* মোবাইলে হ্যামবার্গার দেখাবে */
+            }
+
+            .nav-links {
+                display: none; /* ডিফল্টভাবে মেনু হাইড */
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #fff;
+                padding: 20px;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+                gap: 10px;
+                text-align: center;
+            }
+
+            .nav-links.active {
+                display: flex; /* ক্লিক করলে মেনু শো করবে */
+            }
+
+            .nav-links a {
+                margin-left: 0;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-left">
+        <img src="logo.jpg" alt="Logo">
+        <div class="brand-name">Rising Humanities Club</div>
+    </div>
+    
+    <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <nav>
+        <div class="nav-links" id="nav-links">
+            <a href="home.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="registration.html">Registration</a>
+            <a href="contact.html">Contact</a>
+            <a href="admins.html">Admin</a>
+        </div>
+    </nav>
+</header>
+
+<hr class="nav-divider">
+
+<div class="container">
+    <h1 class="section-title">আমাদের কার্যক্রম সমূহ</h1>
+    
+    <div class="activities-grid">
+        <div class="activity-card">
+            <h3>অনলাইন স্কিল লার্নিং</h3>
+            <p>আমরা বর্তমানে ডিমান্ডে থাকা বিভিন্ন টেকনিক্যাল স্কিল যেমন- ওয়েব ডিজাইন, গ্রাফিক্স এবং প্রোগ্রামিং শেখার সুযোগ প্রদান করি।</p>
+        </div>
+
+        <div class="activity-card" style="border-top-color: #ff9f43;">
+            <h3 style="color: #ff9f43;">শিক্ষা সহায়তা</h3>
+            <p>একাডেমিক যেকোনো জটিল বিষয়ে আমরা গ্রুপ স্টাডি এবং অভিজ্ঞ মেন্টরদের মাধ্যমে শিক্ষার্থীদের সঠিক গাইডলাইন দিয়ে থাকি।</p>
+        </div>
+
+        <div class="activity-card" style="border-top-color: #1dd1a1;">
+            <h3 style="color: #1dd1a1;">ওয়ার্কশপ</h3>
+            <p>ক্যারিয়ার এবং দক্ষতা বৃদ্ধির লক্ষ্যে আমরা নিয়মিত বিষয়ভিত্তিক ওয়ার্কশপ এবং সেমিনারের আয়োজন করে থাকি।</p>
+        </div>
+
+        <div class="activity-card" style="border-top-color: #ee5253;">
+            <h3 style="color: #ee5253;">টিম প্রজেক্ট</h3>
+            <p>বাস্তব অভিজ্ঞতার জন্য আমরা বিভিন্ন টিম প্রজেক্টে কাজ করি, যা শিক্ষার্থীদের দলগত কাজের দক্ষতা বাড়িয়ে তোলে।</p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 Rising Humanities Club • Developed by Arif & Labib. Built with ♥ for Humanities..</p>
+</footer>
+
+<script>
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('nav-links');
+
+    hamburger.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+    });
+</script>
+
+</body>
+</html>

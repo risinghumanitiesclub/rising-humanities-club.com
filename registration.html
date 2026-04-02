@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration - Rising Humanities Club</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* Global Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, 'SolaimanLipi', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a { text-decoration: none; }
+
+        /* --- HEADER --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 5%;
+            background: #fff;
+            position: relative;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-section img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+        }
+
+        .logo-text h2 {
+            font-size: 20px;
+            color: #000;
+            margin: 0;
+        }
+
+        .logo-text p {
+            font-size: 11px;
+            color: #777;
+            margin: 0;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex;
+            gap: 8px;
+            
+        }
+
+        nav a {
+            color: #000;
+            background-color: #e6f542;
+            padding: 8px 14px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 13px;
+            white-space: nowrap;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background-color: #d4e33a;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background: #000;
+            border-radius: 3px;
+        }
+
+        /* --- REGISTRATION CARDS SECTION --- */
+        .main-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 5%;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .reg-card {
+            background: #fff;
+            width: 320px;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.4s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 5px solid #e6f542;
+        }
+
+        .reg-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .reg-card i {
+            font-size: 50px;
+            color: #000;
+            background: #e6f542;
+            width: 100px;
+            height: 100px;
+            line-height: 100px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+        }
+
+        .reg-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #222;
+        }
+
+        .reg-card p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 25px;
+            background: #000;
+            color: #fff;
+            border-radius: 30px;
+            font-weight: bold;
+        }
+
+        .reg-card:hover .btn {
+            background: #e6f542;
+            color: #000;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid #eee;
+            font-size: 13px;
+            color: #888;
+            background: #fff;
+        }
+
+        /* --- Mobile Responsiveness --- */
+        @media (max-width: 850px) {
+            .hamburger { display: flex; }
+            nav {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #fff;
+                padding: 20px;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+                gap: 10px;
+                text-align: center; /* টেক্সট সেন্টার করার জন্য */
+                align-items: center; /* আইটেমগুলো মাঝখানে রাখার জন্য */
+            }
+            nav.active { display: flex; }
+            nav a { width: 80%; } /* মোবাইল ভিউতে বাটনগুলো বড় ও সুন্দর দেখাবে */
+            .reg-card { width: 100%; max-width: 350px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo-section">
+        <img src="logo.jpg" alt="Logo">
+        <div class="logo-text">
+            <h2>Rising Humanities Club</h2>
+            <p>Rajbari</p>
+        </div>
+    </div>
+
+    <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <nav id="nav-menu">
+        <a href="home.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="activities.html">Activities</a>
+        <a href="registration.html">Registration</a>
+        <a href="contact.html">Contact</a>
+        <a href="admins.html">Admins</a>
+    </nav>
+</header>
+
+<div class="main-container">
+    <div class="reg-card" onclick="location.href='https://forms.gle/trjxVuebxLmPc7JF7'">
+        <i class="fas fa-user-plus"></i>
+        <h3>Member Registration</h3>
+        <p>আমাদের ক্লাবের স্থায়ী সদস্য হতে আজই ফর্মটি পূরণ করুন এবং আমাদের পরিবারের অংশ হোন।</p>
+        <span class="btn">Register Now</span>
+    </div>
+
+    <div class="reg-card">
+        <i class="fas fa-calendar-check"></i>
+        <h3>Event Registration</h3>
+        <p>আসন্ন বিভিন্ন সেমিনার, ওয়ার্কশপ এবং প্রতিযোগিতায় অংশগ্রহণের জন্য এখানে নিবন্ধন করুন।</p>
+        <span class="btn">Join Event</span>
+    </div>
+</div>
+
+<footer>
+    © 2026 Rising Humanities Club • Developed by Arif & Labib. Built with ♥ for Humanities.
+</footer>
+
+<script>
+    // Hamburger Menu Logic
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('nav-menu');
+
+    hamburger.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+    });
+</script>
+
+</body>
+</html>
